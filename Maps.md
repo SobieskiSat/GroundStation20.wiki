@@ -42,8 +42,3 @@ addPoint(51, 23, '#123123')
 ```
 ### Other
 Methods Inherited from QtWebEngineWidgets.QWebEngineView.
-
-| Function | Description |
-| --- | --- | 
-| write config | saves configuration data to file |
-| read_config | loads configuration from file |
