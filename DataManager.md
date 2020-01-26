@@ -26,6 +26,8 @@ Implementation:
 ## Dependencies 
 * yaml
 * os
+* time
+
 ## Methods
 ### __getittem__
 Returns requested data.
@@ -57,6 +59,7 @@ Used to obtain and save configuration data with configuration files.
 ## Dependencies 
 * yaml
 * os
+* time
 
 ## Implementation
 ```python
@@ -113,3 +116,50 @@ cd.change_file('newFile.yaml')
 | --- | --- | 
 | write config | saves configuration data to file |
 | read_config | loads configuration from file |
+
+# DataManager
+Stores revived data and saves it to the file.
+
+## Dependencies 
+* yaml
+* os
+* time
+
+## Implementation
+```python
+def __init__(self, dir = 'readings/', file_name = 'reading', max = 500):
+        self.data = []
+        self.max = max
+        self.dir = dir
+        if not os.path.isdir(dir):
+            try:
+                os.mkdir(dir)
+            except Exception as e:
+                print('[DM] mkdir:', e)
+        self.file_name = file_name
+        self.file = open(self.file_dir, 'a+')
+```
+Parameters:
+* dir - directory to folder where data will be saved [String]
+* filename - name for the file where data will be saved (without extension) [String]
+* max - maximal number of inputs stored in memory [int]
+
+## Methods
+### append
+Adds new input to memory and saves it in the file. 
+File format is: [timestamp]@[input]. Timestamp is a float unix time.
+
+Parameters:
+* value - input [String]
+
+Usage:
+```python
+dm = DataManager()
+dm.append('new_input')
+```
+
+### file_dir @property
+Returns directory with filename and extension.
+
+
+
